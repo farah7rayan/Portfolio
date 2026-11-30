@@ -1,0 +1,361 @@
+:root {
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --primary: #4caf50;
+    --text: #e0e0e0;
+    --transition: all 0.3s ease;
+    --radius: 12px;
+}
+
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+
+/* Navigation Bar */
+
+header {
+    background: var(--bg-card);
+    padding: 15px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-link {
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+
+/*  Navigation Transition */
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* Fade In Animation */
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Hero Section */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease both;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 50px;
+    margin: 10px 0;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero p {
+    margin-bottom: 15px;
+}
+
+
+/* Buttons */
+
+.buttons {
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: var(--radius);
+    margin: 5px;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #4caf5066;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--primary);
+}
+
+
+/* Sections */
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+/* Skills Cards */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--bg-card);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease both;
+}
+
+.skill-card span {
+    font-size: 35px;
+}
+
+.skill-card h3 {
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+
+/* Hover Effect */
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px #4caf5066;
+}
+
+
+/*  Projects Cards */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    height: 280px;
+    background: var(--bg-card);
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+
+/* Project Overlay */
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0f0f1add;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.view-btn {
+    background: var(--primary);
+    color: white;
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    margin-top: 15px;
+    transition: var(--transition);
+}
+
+.view-btn:hover {
+    transform: scale(1.1);
+}
+
+
+/*  Scroll-like Animations */
+
+.skills-section {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.projects-section {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.contact-section {
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+
+/* Contact Section */
+
+.contact-section {
+    text-align: center;
+    background: var(--bg-card);
+}
+
+.contact-section p {
+    margin: 20px 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: white;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--bg-dark);
+    border-top: 1px solid #333;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+}
